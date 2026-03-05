@@ -1,0 +1,37 @@
+{
+  "profiles": {
+    "SlideGenius (HTTPS)": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:3000;http://localhost:3001"
+    },
+    "SlideGenius + Browser Preview": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "taskpane.html",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:3000;http://localhost:3001"
+    },
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  },
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:63977/",
+      "sslPort": 44384
+    }
+  }
+}

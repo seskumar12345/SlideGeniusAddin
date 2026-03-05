@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>SlideGenius — Server Running</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#0b0e17;--surf:#131722;--card:#1a2035;--border:#242b40;--accent:#4f7cff;--green:#00c896;--amber:#ffb830;--text:#dde1f0;--muted:#6b738f}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{background:var(--surf);border:1px solid var(--border);border-radius:16px;max-width:520px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+    .card-header{padding:28px 32px 24px;background:linear-gradient(135deg,rgba(79,124,255,.15),rgba(139,92,246,.1));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px}
+    .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 6px 20px rgba(79,124,255,.4);flex-shrink:0}
+    h1{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:2px}
+    .sub{font-size:12px;color:var(--muted)}
+    .status-row{display:flex;align-items:center;gap:8px;padding:16px 32px;border-bottom:1px solid var(--border);background:rgba(0,200,150,.04)}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;flex-shrink:0}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+    .status-text{font-size:13px;font-weight:600;color:var(--green)}
+    .url{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);background:var(--card);padding:3px 9px;border-radius:4px;border:1px solid var(--border)}
+    .body{padding:24px 32px}
+    .steps{display:flex;flex-direction:column;gap:0}
+    .step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+    .step:last-child{border-bottom:none}
+    .step-num{width:26px;height:26px;border-radius:50%;background:rgba(79,124,255,.15);border:1px solid rgba(79,124,255,.3);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+    .step-num.done{background:rgba(0,200,150,.15);border-color:rgba(0,200,150,.3);color:var(--green)}
+    .step-title{font-size:13px;font-weight:700;margin-bottom:3px}
+    .step-desc{font-size:11px;color:var(--muted);line-height:1.5}
+    code{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent)}
+    .badge{display:inline-block;font-size:9px;padding:2px 7px;border-radius:20px;font-weight:600;font-family:'JetBrains Mono',monospace;letter-spacing:.4px;text-transform:uppercase;border:1px solid}
+    .badge-done{background:rgba(0,200,150,.1);border-color:rgba(0,200,150,.3);color:var(--green)}
+    .badge-todo{background:rgba(255,184,48,.1);border-color:rgba(255,184,48,.3);color:var(--amber)}
+    .footer{padding:16px 32px;border-top:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:space-between}
+    .footer a{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none;padding:5px 12px;border:1px solid rgba(79,124,255,.3);border-radius:6px;background:rgba(79,124,255,.08);transition:all .2s}
+    .footer a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .footer-note{font-size:10px;color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="card-header">
+    <div class="logo">✦</div>
+    <div>
+      <h1>SlideGenius is Running</h1>
+      <div class="sub">ASP.NET Core 8 · Office Add-in Server</div>
+    </div>
+  </div>
+
+  <div class="status-row">
+    <div class="dot"></div>
+    <span class="status-text">Server online — HTTPS ready</span>
+    <span class="url">https://localhost:3000</span>
+  </div>
+
+  <div class="body">
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num done">✓</div>
+        <div>
+          <div class="step-title">Visual Studio F5 — Server started <span class="badge badge-done">Done</span></div>
+          <div class="step-desc">ASP.NET Core is serving the task pane at <code>https://localhost:3000/taskpane.html</code> and the API at <code>/api/analyse/*</code></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Run the setup script <span class="badge badge-todo">Once only</span></div>
+          <div class="step-desc">
+            Double-click <code>1-SETUP-AND-LAUNCH.bat</code> in the solution root folder.<br/>
+            This registers the manifest folder as a trusted Office catalog and opens PowerPoint.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Load the add-in in PowerPoint <span class="badge badge-todo">Once only</span></div>
+          <div class="step-desc">
+            In PowerPoint: <code>Insert</code> → <code>Get Add-ins</code> → <code>My Add-ins</code> → <code>Shared Folder</code> tab<br/>
+            → Click <strong>SlideGenius Template Advisor</strong> → <code>Add</code><br/>
+            The <strong>"Template Advisor"</strong> button appears in the Home ribbon tab permanently.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Use the add-in</div>
+          <div class="step-desc">
+            Click <strong>Template Advisor</strong> in the ribbon → the task pane opens.<br/>
+            Slides are read automatically. Click <strong>Suggest Templates</strong> to get visual thumbnail suggestions.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-note">Keep this server running while using the add-in in PowerPoint</span>
+    <a href="/taskpane.html">Preview Task Pane →</a>
+  </div>
+</div>
+</body>
+</html>

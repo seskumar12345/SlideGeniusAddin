@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SlideGeniusAddin</RootNamespace>
+    <AssemblyName>SlideGeniusAddin</AssemblyName>
+    <UserSecretsId>slidegenius-addin-secret</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.0.2" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <!--
+    Post-build: trust the dev HTTPS certificate automatically.
+    This means the browser won't show a security warning when
+    Office.js loads the task pane from https://localhost:3000.
+  -->
+  <Target Name="TrustDevCert" AfterTargets="Build" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="dotnet dev-certs https --trust --quiet"
+          ContinueOnError="true"
+          StandardOutputImportance="low" />
+  </Target>
+
+</Project>
